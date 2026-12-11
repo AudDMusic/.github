@@ -16,7 +16,7 @@ curl https://api.audd.io/ \
   -F api_token='your-api-token'
 ```
 
-Get your API token at [dashboard.audd.io](https://dashboard.audd.io/). The string `"test"` works for hello-worlds (capped at 10 requests/day).
+Get your API token at [dashboard.audd.io](https://dashboard.audd.io/): the first 300 requests are free, and no credit card is needed. The string `"test"` works for hello-worlds (capped at 10 requests/day).
 
 The API is one HTTP POST and works from any HTTP client. Official SDKs are available for the 11 languages below — they add typed results, retries, and longpoll consumers, but they aren't required.
 
@@ -29,7 +29,7 @@ The API is one HTTP POST and works from any HTTP client. Official SDKs are avail
 | Endpoint | Best for | Limits | Response time |
 |---|---|---|---|
 | [`api.audd.io/`](#recognize-a-song) | Single short clip (Shazam-style) | Short audio clip, max 10 MB | ~0.1–1.5s |
-| [`enterprise.audd.io/`](#process-long-files-enterprise) | Hours-long mixes, broadcast recordings, podcasts | Unlimited length | Seconds to minutes |
+| [`enterprise.audd.io/`](#process-long-files-enterprise) | Hours-long mixes, broadcast recordings, podcasts | Unlimited length | Seconds: under 5 for an hour of audio |
 | [`api.audd.io/addStream/`](#monitor-live-streams) | Live broadcasts, radio, Twitch, YouTube live | Continuous | Real-time |
 
 ---
@@ -974,7 +974,7 @@ When `result` is `null`, no match was found. The `timecode` field is the positio
 
 ## Process Long Files (Enterprise)
 
-The enterprise endpoint accepts files of **any length** — hours-long DJ mixes, full radio recordings, video files — and returns every recognized track with timestamps.
+The enterprise endpoint accepts files of **any length** — hours-long DJ mixes, full radio recordings, video files — and returns every recognized track with timestamps. A one-hour-long audio file can be processed and matched against our database of 160+ million songs in under five seconds; a 24-hour-long file, in under thirty seconds.
 
 Requests are counted as **1 per 12 seconds of audio**. Use `skip` and `every` to control cost.
 
@@ -1085,7 +1085,7 @@ Every SDK exposes the same enterprise recognition under each language's naming c
 
 ## Monitor Live Streams
 
-Monitor radio stations, Twitch broadcasts, YouTube live streams, and any audio stream in real time. You provide stream URLs, AudD monitors them continuously, and delivers recognition results via webhook callbacks or longpoll.
+Monitor radio stations, Twitch broadcasts, YouTube live streams, and any audio stream in real time. You provide stream URLs, AudD monitors them continuously, and delivers recognition results via webhook callbacks or longpoll. We've had over 99.999% historic uptime for live streams.
 
 **Pricing:** $45/stream/month with AudD's catalog, or $25/stream/month with your own catalog only.
 
@@ -1187,6 +1187,18 @@ Access is granted per-account — email [api@audd.io](mailto:api@audd.io) to req
 
 ---
 
+## AI Agents
+
+- **MCP server:** connect `https://mcp.audd.io` in an MCP client such as Claude, ChatGPT, Cursor, or VS Code, and the agent works with your AudD account ([docs](https://docs.audd.io/mcp)).
+- **Coding agents:** [AGENTS.md](https://docs.audd.io/AGENTS.md) tells an agent how to add AudD to a project; [skill.md](https://docs.audd.io/skill.md) is a self-contained guide to the first call and the response.
+- **Docs as markdown:** add `.md` to any docs.audd.io URL; the index is [llms.txt](https://docs.audd.io/llms.txt).
+- **Agents without an account:** prepaid requests, described in [auth.md](https://audd.io/auth.md).
+- **Command line:** the [`audd` CLI](https://github.com/AudDMusic/audd-cli) recognizes files, URLs, and the microphone, and monitors streams.
+
+audd.io scored Level 5 (Agent-Native) on [Cloudflare's Agent Readiness Scanner](https://isitagentready.com/audd.io) in December 2026.
+
+---
+
 ## Common Errors
 
 | Code | Description |
@@ -1215,7 +1227,7 @@ Full error catalog at [docs.audd.io](https://docs.audd.io/).
 
 - [**API dashboard**](https://dashboard.audd.io/) — get your token, manage billing, configure streams
 - [**Full documentation**](https://docs.audd.io/) — complete API reference
-- [**audd-chrome-extension**](https://github.com/AudDMusic/audd-chrome-extension) — recognize music in any browser tab
+- [**chrome-extension**](https://github.com/AudDMusic/chrome-extension) — recognize music in any browser tab
 - [**RedditBot**](https://github.com/AudDMusic/RedditBot) — music recognition bot for Reddit
 - [**DiscordBot**](https://github.com/AudDMusic/DiscordBot) — identify music in Discord channels (Go)
 - [Code examples on GitHub](https://github.com/search?q=%22api.audd.io%22&type=code) — community uses

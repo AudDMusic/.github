@@ -1191,6 +1191,7 @@ Access is granted per-account — email [api@audd.io](mailto:api@audd.io) to req
 
 - **MCP server:** connect `https://mcp.audd.io` in an MCP client such as Claude, ChatGPT, Cursor, or VS Code, and the agent works with your AudD account ([docs](https://docs.audd.io/mcp)).
 - **Coding agents:** [AGENTS.md](https://docs.audd.io/AGENTS.md) tells an agent how to add AudD to a project; [skill.md](https://docs.audd.io/skill.md) is a self-contained guide to the first call and the response.
+- **Plugin:** the [AudD plugin for coding agents](https://github.com/AudDMusic/audd-agent-plugin) installs that guide as a skill and connects the MCP server in one step, in Claude Code, VS Code with GitHub Copilot, GitHub Copilot CLI, Cursor, Codex, and Gemini CLI.
 - **Docs as markdown:** add `.md` to any docs.audd.io URL; the index is [llms.txt](https://docs.audd.io/llms.txt).
 - **Agents without an account:** prepaid requests, described in [auth.md](https://audd.io/auth.md).
 - **Command line:** the [`audd` CLI](https://github.com/AudDMusic/audd-cli) recognizes files, URLs, and the microphone, and monitors streams.
